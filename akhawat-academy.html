@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مملكة الأخوات أكاديمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #6B21A8;
+    --purple-light: #9333EA;
+    --purple-soft: #E9D5FF;
+    --fuchsia: #C026D3;
+    --fuchsia-light: #E879F9;
+    --pink: #EC4899;
+    --gold: #F59E0B;
+    --dark: #1E0533;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #0D0118;
+    color: #F3E8FF;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(107,33,168,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(192,38,211,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(236,72,153,0.1) 0%, transparent 70%);
+  }
+  .stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 45% 65%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 30% 50%, rgba(233,213,255,0.5) 0%, transparent 100%);
+  }
+
+  header { position: relative; z-index: 10; text-align: center; padding: 60px 20px 40px; }
+  .logo-ring {
+    width: 90px; height: 90px; margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--fuchsia));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2rem; font-weight: 900; color: white;
+    box-shadow: 0 0 40px rgba(192,38,211,0.5), 0 0 80px rgba(107,33,168,0.3);
+    animation: pulse-logo 3s ease-in-out infinite;
+    position: relative;
+  }
+  .logo-ring::before {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--fuchsia-light), var(--purple-light), var(--pink));
+    z-index: -1;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes pulse-logo {
+    0%, 100% { box-shadow: 0 0 40px rgba(192,38,211,0.5), 0 0 80px rgba(107,33,168,0.3); }
+    50% { box-shadow: 0 0 60px rgba(192,38,211,0.8), 0 0 120px rgba(107,33,168,0.5); }
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .academy-name {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 900;
+    background: linear-gradient(135deg, #E879F9, #A855F7, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1.2; margin-bottom: 10px;
+  }
+  .academy-tagline { font-size: 1rem; color: rgba(233,213,255,0.7); letter-spacing: 0.05em; }
+
+  .stats-row { display: flex; gap: 30px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Tajawal', sans-serif; font-size: 1.8rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--fuchsia-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label { font-size: 0.75rem; color: rgba(233,213,255,0.6); margin-top: 2px; }
+
+  .section-title { text-align: center; padding: 20px 20px 10px; position: relative; z-index: 5; }
+  .section-title h2 { font-family: 'Tajawal', sans-serif; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; color: white; }
+  .section-title h2 span {
+    background: linear-gradient(135deg, var(--fuchsia-light), var(--purple-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .title-line { width: 60px; height: 3px; background: linear-gradient(90deg, var(--fuchsia), var(--purple-light)); margin: 10px auto 0; border-radius: 2px; }
+
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px; padding: 30px 20px; max-width: 1100px; margin: 0 auto;
+    position: relative; z-index: 5;
+  }
+  .course-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(233,213,255,0.1);
+    border-radius: 20px; padding: 24px; cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative; overflow: hidden; backdrop-filter: blur(10px);
+  }
+  .course-card:hover { transform: translateY(-6px) scale(1.01); border-color: rgba(192,38,211,0.4); }
+  .course-card.selected {
+    border-color: var(--fuchsia); background: rgba(192,38,211,0.12);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(192,38,211,0.25);
+  }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+  .course-emoji { font-size: 2.2rem; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(192,38,211,0.4)); }
+  .course-badge {
+    background: linear-gradient(135deg, var(--fuchsia), var(--purple)); color: white;
+    font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .course-name { font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 8px; line-height: 1.4; }
+  .course-desc { font-size: 0.82rem; color: rgba(233,213,255,0.6); line-height: 1.6; margin-bottom: 14px; }
+  .course-footer { display: flex; align-items: center; justify-content: space-between; }
+  .course-price { font-family: 'Tajawal', sans-serif; font-size: 1.2rem; font-weight: 900; color: var(--fuchsia-light); }
+  .select-btn {
+    background: rgba(192,38,211,0.15); border: 1px solid rgba(192,38,211,0.3);
+    color: var(--fuchsia-light); font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem; font-weight: 700; padding: 6px 14px;
+    border-radius: 10px; cursor: pointer; transition: all 0.2s;
+  }
+  .select-btn:hover, .course-card.selected .select-btn {
+    background: linear-gradient(135deg, var(--fuchsia), var(--purple));
+    border-color: transparent; color: white;
+  }
+  .check-icon {
+    display: none; width: 24px; height: 24px;
+    background: linear-gradient(135deg, var(--fuchsia), var(--purple));
+    border-radius: 50%; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: white;
+  }
+  .course-card.selected .check-icon { display: flex; }
+  .course-card.selected .select-btn { display: none; }
+
+  .form-section { max-width: 600px; margin: 0 auto 60px; padding: 0 20px; position: relative; z-index: 5; display: none; animation: slideUp 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .form-section.visible { display: block; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  .form-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(233,213,255,0.12); border-radius: 24px; padding: 32px; backdrop-filter: blur(20px); box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+  .form-title { font-family: 'Tajawal', sans-serif; font-size: 1.4rem; font-weight: 800; color: white; margin-bottom: 6px; }
+  .form-subtitle { font-size: 0.85rem; color: rgba(233,213,255,0.5); margin-bottom: 28px; }
+  .selected-course-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(192,38,211,0.15); border: 1px solid rgba(192,38,211,0.3); color: var(--fuchsia-light); font-size: 0.85rem; font-weight: 600; padding: 8px 16px; border-radius: 12px; margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: rgba(233,213,255,0.8); margin-bottom: 8px; }
+  .form-input, .form-select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(233,213,255,0.12); border-radius: 12px;
+    padding: 13px 16px; color: white;
+    font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+    transition: all 0.2s; outline: none;
+    appearance: none; -webkit-appearance: none;
+  }
+  .form-input::placeholder { color: rgba(233,213,255,0.3); }
+  .form-input:focus, .form-select:focus {
+    border-color: var(--fuchsia); background: rgba(192,38,211,0.08);
+    box-shadow: 0 0 0 3px rgba(192,38,211,0.15);
+  }
+  .form-select option { background: #1E0533; color: white; }
+
+  .qual-section { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(233,213,255,0.08); }
+  .qual-label { font-size: 0.8rem; color: rgba(233,213,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .qual-label::after { content: ''; flex: 1; height: 1px; background: rgba(233,213,255,0.08); }
+  .qual-question { margin-bottom: 20px; }
+  .qual-q-text { font-size: 0.9rem; font-weight: 600; color: rgba(233,213,255,0.85); margin-bottom: 10px; }
+  .qual-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qual-option {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(233,213,255,0.12);
+    border-radius: 10px; padding: 9px 16px;
+    font-family: 'Cairo', sans-serif; font-size: 0.82rem;
+    color: rgba(233,213,255,0.7); cursor: pointer;
+    transition: all 0.2s; flex: 1; min-width: 120px; text-align: center;
+  }
+  .qual-option:hover { border-color: rgba(192,38,211,0.4); color: var(--fuchsia-light); }
+  .qual-option.selected { background: rgba(192,38,211,0.15); border-color: var(--fuchsia); color: var(--fuchsia-light); font-weight: 700; }
+
+  .submit-btn {
+    width: 100%; margin-top: 28px; padding: 16px;
+    background: linear-gradient(135deg, var(--fuchsia), var(--purple));
+    border: none; border-radius: 14px; color: white;
+    font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 800;
+    cursor: pointer; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(192,38,211,0.35);
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(192,38,211,0.5); }
+  .whatsapp-icon { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+  .result-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+  .result-overlay.show { display: flex; }
+  .result-card {
+    background: linear-gradient(135deg, #1a0530, #0f0223);
+    border-radius: 24px; padding: 40px 32px;
+    max-width: 420px; width: 100%; text-align: center;
+    border: 1px solid rgba(233,213,255,0.15);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-emoji { font-size: 4rem; margin-bottom: 16px; display: block; animation: bounce 1s ease-in-out; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  .result-title { font-family: 'Tajawal', sans-serif; font-size: 1.5rem; font-weight: 900; color: white; margin-bottom: 10px; }
+  .result-msg { font-size: 0.9rem; color: rgba(233,213,255,0.65); line-height: 1.7; margin-bottom: 28px; }
+  .wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px; background: #25D366;
+    border: none; border-radius: 14px; color: white;
+    font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 800;
+    cursor: pointer; text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+  .wa-btn:hover { background: #1da851; transform: translateY(-2px); }
+  .close-result { display: block; margin-top: 14px; font-size: 0.8rem; color: rgba(233,213,255,0.4); cursor: pointer; text-decoration: underline; background: none; border: none; font-family: 'Cairo', sans-serif; }
+
+  .trust-section { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 20px; position: relative; z-index: 5; margin-bottom: 20px; }
+  .trust-badge { background: rgba(255,255,255,0.04); border: 1px solid rgba(233,213,255,0.1); border-radius: 12px; padding: 10px 18px; font-size: 0.82rem; color: rgba(233,213,255,0.6); display: flex; align-items: center; gap: 6px; }
+
+  .float-cta {
+    display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 50;
+    background: linear-gradient(135deg, var(--fuchsia), var(--purple));
+    color: white; font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem; font-weight: 800;
+    padding: 14px 28px; border-radius: 50px;
+    border: none; cursor: pointer;
+    box-shadow: 0 10px 40px rgba(192,38,211,0.5);
+    animation: floatBounce 2s ease-in-out infinite; white-space: nowrap;
+  }
+  @keyframes floatBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+
+  footer { position: relative; z-index: 5; text-align: center; padding: 30px 20px; border-top: 1px solid rgba(233,213,255,0.08); margin-top: 40px; }
+  footer h3 { font-family: 'Tajawal', sans-serif; font-size: 1.3rem; font-weight: 900; background: linear-gradient(135deg, #E879F9, #A855F7, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 6px; }
+  footer p { font-size: 0.75rem; color: rgba(233,213,255,0.4); }
+
+  @media (max-width: 480px) {
+    .courses-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 24px 18px; }
+    .qual-options { flex-direction: column; }
+    .qual-option { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="stars"></div>
+
+<header>
+  <div class="logo-ring">أ</div>
+  <h1 class="academy-name">مملكة الأخوات أكاديمي</h1>
+  <p class="academy-tagline">💜 تعليم عن بعد · دورات في مختلف المجالات</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">+2000</div><div class="stat-label">طالبة متخرجة</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">دورات متوفرة</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">أونلاين</div></div>
+  </div>
+</header>
+
+<div class="section-title">
+  <h2>اختاري <span>دورتك</span> 💜</h2>
+  <div class="title-line"></div>
+</div>
+
+<div class="courses-grid" id="coursesGrid">
+  <div class="course-card" data-course="مدرب المدربين" data-price="6500" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">🎓</span><span class="course-badge">احترافية</span></div>
+    <div class="course-name">مدرب المدربين</div>
+    <div class="course-desc">تعلمي كيف تصبحي مدربة محترفة وتبني أكاديميتك الخاصة</div>
+    <div class="course-footer"><span class="course-price">6,500 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+  <div class="course-card" data-course="التسويق الإلكتروني" data-price="2950" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">📱</span><span class="course-badge">تسويق</span></div>
+    <div class="course-name">التسويق الإلكتروني</div>
+    <div class="course-desc">أساسيات التسويق، بناء هوية رقمية، زيادة المشاهدات والمبيعات</div>
+    <div class="course-footer"><span class="course-price">2,950 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+  <div class="course-card" data-course="دورة صحوة - التغيير الجذري للمرأة المسلمة" data-price="800" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">💜</span><span class="course-badge">تطوير ذات</span></div>
+    <div class="course-name">دورة صحوة 💜</div>
+    <div class="course-desc">رحلة التغيير الجذري للمرأة المسلمة — من الضياع إلى الثبات</div>
+    <div class="course-footer"><span class="course-price">800 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+  <div class="course-card" data-course="ماستر كلاس الملحات" data-price="1000" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">🧂</span><span class="course-badge">طبخ</span></div>
+    <div class="course-name">ماستر كلاس الملحات 🔥</div>
+    <div class="course-desc">20 وصفة + 38 فيديو · دراسة جدوى كاملة للمشروع + أسرار النجاح</div>
+    <div class="course-footer"><span class="course-price">1,000 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+  <div class="course-card" data-course="فواكه كلاسيكية وعصرية 3D/4D" data-price="1000" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">🍊</span><span class="course-badge">حلويات</span></div>
+    <div class="course-name">فواكه كلاسيكية وعصرية 3D/4D</div>
+    <div class="course-desc">تعلمي صنع فواكه الحلوى الكلاسيكية والعصرية بأسلوب احترافي</div>
+    <div class="course-footer"><span class="course-price">1,000 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+  <div class="course-card" data-course="دورة التحليات والمشروبات" data-price="1000" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">🍹</span><span class="course-badge">حلويات</span></div>
+    <div class="course-name">دورة التحليات والمشروبات</div>
+    <div class="course-desc">أشهى التحليات والمشروبات العصرية لمشروعك الناجح</div>
+    <div class="course-footer"><span class="course-price">1,000 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+  <div class="course-card" data-course="دورة الحلويات التقليدية والعصرية" data-price="1000" onclick="selectCourse(this)">
+    <div class="card-top"><span class="course-emoji">🍰</span><span class="course-badge">حلويات</span></div>
+    <div class="course-name">دورة الحلويات التقليدية والعصرية</div>
+    <div class="course-desc">عرايش، كعيكعات، دزيريات، تاج العروسة وأكثر · دورة أونلاين على تيليغرام</div>
+    <div class="course-footer"><span class="course-price">1,000 دج</span><button class="select-btn">اختاري ←</button><div class="check-icon">✓</div></div>
+  </div>
+</div>
+
+<div class="form-section" id="formSection">
+  <div class="form-card">
+    <div class="form-title">📝 أكملي تسجيلك</div>
+    <div class="form-subtitle">خطوة واحدة وتوصلك رسالة على واتساب</div>
+
+    <div class="selected-course-tag">💜 <span id="selectedCourseName">—</span></div>
+
+    <div class="form-group">
+      <label class="form-label">الاسم واللقب *</label>
+      <input type="text" class="form-input" id="inputName" placeholder="مثال: فاطمة بن علي">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">الولاية *</label>
+      <select class="form-select" id="inputWilaya">
+        <option value="">اختاري ولايتك</option>
+        <option>أدرار</option><option>الشلف</option><option>الأغواط</option><option>أم البواقي</option>
+        <option>باتنة</option><option>بجاية</option><option>بسكرة</option><option>بشار</option>
+        <option>البليدة</option><option>البويرة</option><option>تمنراست</option><option>تبسة</option>
+        <option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option><option>الجزائر العاصمة</option>
+        <option>الجلفة</option><option>جيجل</option><option>سطيف</option><option>سعيدة</option>
+        <option>سكيكدة</option><option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
+        <option>قسنطينة</option><option>المدية</option><option>مستغانم</option><option>المسيلة</option>
+        <option>معسكر</option><option>ورقلة</option><option>وهران</option><option>البيض</option>
+        <option>إليزي</option><option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
+        <option>تيندوف</option><option>تيسمسيلت</option><option>الوادي</option><option>خنشلة</option>
+        <option>سوق أهراس</option><option>تيبازة</option><option>ميلة</option><option>عين الدفلى</option>
+        <option>النعامة</option><option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
+        <option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option>
+        <option>بني عباس</option><option>عين صالح</option><option>عين قزام</option>
+        <option>تقرت</option><option>جانت</option><option>المغير</option><option>المنيعة</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">رقم الهاتف *</label>
+      <input type="tel" class="form-input" id="inputPhone" placeholder="0xxxxxxxxx">
+    </div>
+
+    <div class="qual-section">
+      <div class="qual-label">أسئلة سريعة ✨</div>
+
+      <div class="qual-question">
+        <div class="qual-q-text">علاش تبغي تتعلمي هذه الدورة؟</div>
+        <div class="qual-options">
+          <div class="qual-option" data-score="3" data-q="1" onclick="selectQual(this)">🎯 عندي هدف واضح</div>
+          <div class="qual-option" data-score="2" data-q="1" onclick="selectQual(this)">💭 أنا مهتمة نستكشف</div>
+          <div class="qual-option" data-score="1" data-q="1" onclick="selectQual(this)">👀 بس نشوف</div>
+        </div>
+      </div>
+
+      <div class="qual-question">
+        <div class="qual-q-text">متى تبغي تبدأي؟</div>
+        <div class="qual-options">
+          <div class="qual-option" data-score="3" data-q="2" onclick="selectQual(this)">⚡ فوراً</div>
+          <div class="qual-option" data-score="2" data-q="2" onclick="selectQual(this)">📅 هذا الشهر</div>
+          <div class="qual-option" data-score="1" data-q="2" onclick="selectQual(this)">🕐 لاحقاً</div>
+        </div>
+      </div>
+
+      <div class="qual-question">
+        <div class="qual-q-text">هل جربتي دورة تعليمية من قبل؟</div>
+        <div class="qual-options">
+          <div class="qual-option" data-score="2" data-q="3" onclick="selectQual(this)">✅ نعم، عندي تجربة</div>
+          <div class="qual-option" data-score="3" data-q="3" onclick="selectQual(this)">🌱 لا، هذي أولى مرة</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">
+      <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      سجلي الآن عبر واتساب
+    </button>
+  </div>
+</div>
+
+<div class="trust-section">
+  <div class="trust-badge">🔒 معلوماتك آمنة</div>
+  <div class="trust-badge">⚡ رد فوري على واتساب</div>
+  <div class="trust-badge">🎓 شهادات معتمدة دوليًا</div>
+  <div class="trust-badge">💜 +2000 طالبة متخرجة</div>
+</div>
+
+<button class="float-cta" id="floatCta" onclick="scrollToForm()">💜 سجلي الآن ←</button>
+
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <span class="result-emoji" id="resultEmoji">🎉</span>
+    <div class="result-title" id="resultTitle">أهلاً بك!</div>
+    <div class="result-msg" id="resultMsg">جاري التوجيه لواتساب...</div>
+    <a href="#" class="wa-btn" id="waLink" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      افتحي واتساب الآن
+    </a>
+    <button class="close-result" onclick="closeResult()">إغلاق</button>
+  </div>
+</div>
+
+<footer>
+  <h3>مملكة الأخوات أكاديمي</h3>
+  <p>جميع الحقوق محفوظة © 2026</p>
+</footer>
+
+<script>
+  const WA_NUMBER = "213772462174";
+  const scores = { 1: 0, 2: 0, 3: 0 };
+  let selectedCourse = null;
+  let selectedPrice = null;
+
+  function selectCourse(card) {
+    document.querySelectorAll('.course-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedCourse = card.dataset.course;
+    selectedPrice = card.dataset.price;
+    document.getElementById('selectedCourseName').textContent = selectedCourse;
+    const fs = document.getElementById('formSection');
+    fs.classList.add('visible');
+    setTimeout(() => fs.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    document.getElementById('floatCta').style.display = 'block';
+  }
+
+  function selectQual(opt) {
+    const q = opt.dataset.q;
+    document.querySelectorAll('.qual-option[data-q="' + q + '"]').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    scores[q] = parseInt(opt.dataset.score);
+  }
+
+  function getLeadScore() { return scores[1] + scores[2] + scores[3]; }
+  function getLeadType(score) {
+    if (score >= 7) return 'hot';
+    if (score >= 4) return 'warm';
+    return 'cold';
+  }
+
+  function submitForm() {
+    const name = document.getElementById('inputName').value.trim();
+    const wilaya = document.getElementById('inputWilaya').value;
+    const phone = document.getElementById('inputPhone').value.trim();
+
+    if (!selectedCourse) { alert('من فضلك اختاري دورة'); return; }
+    if (!name) { alert('من فضلك أدخلي اسمك'); return; }
+    if (!wilaya) { alert('من فضلك اختاري ولايتك'); return; }
+    if (!phone) { alert('من فضلك أدخلي رقم هاتفك'); return; }
+
+    const score = getLeadScore();
+    const leadType = getLeadType(score);
+
+    const msg = 'السلام عليكم، أرغب في التسجيل في دورة ' + selectedCourse + '.\n' +
+                'الاسم واللقب: ' + name + '\n' +
+                'الدورة المطلوبة: ' + selectedCourse + '\n' +
+                'الولاية: ' + wilaya + '\n' +
+                'رقم الهاتف: ' + phone;
+
+    const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    const firstName = name.split(' ')[0];
+
+    const emoji = document.getElementById('resultEmoji');
+    const title = document.getElementById('resultTitle');
+    const msgEl = document.getElementById('resultMsg');
+    const waLink = document.getElementById('waLink');
+
+    if (leadType === 'hot') {
+      emoji.textContent = '🔥';
+      title.textContent = 'أهلاً بك ' + firstName + '!';
+      msgEl.textContent = 'رائع! نتشوقون لاستقبالك. اضغطي الزر وتوصلك كل تفاصيل دورة ' + selectedCourse + ' مباشرة.';
+    } else if (leadType === 'warm') {
+      emoji.textContent = '💜';
+      title.textContent = 'مرحباً ' + firstName + '!';
+      msgEl.textContent = 'شكراً لاهتمامك! سيتواصل معك فريقنا ويجيبك على كل أسئلتك عن دورة ' + selectedCourse + '.';
+    } else {
+      emoji.textContent = '✨';
+      title.textContent = 'أهلاً ' + firstName + '!';
+      msgEl.textContent = 'سيتواصل معك فريقنا ويساعدك تختاري الدورة المناسبة ليك إن شاء الله.';
+    }
+
+    waLink.href = waUrl;
+    document.getElementById('resultOverlay').classList.add('show');
+  }
+
+  function closeResult() {
+    document.getElementById('resultOverlay').classList.remove('show');
+  }
+
+  function scrollToForm() {
+    document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', () => {
+    const cta = document.getElementById('floatCta');
+    if (window.scrollY > 400 && selectedCourse) cta.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
